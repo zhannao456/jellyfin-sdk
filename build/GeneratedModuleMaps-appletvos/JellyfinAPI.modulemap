@@ -1,0 +1,4 @@
+module JellyfinAPI {
+header "JellyfinAPI-Swift.h"
+export *
+}
