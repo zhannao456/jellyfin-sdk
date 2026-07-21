@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -18,14 +18,15 @@ public struct TaskTriggerInfo: Codable, Hashable {
     public var maxRuntimeTicks: Int?
     /// Gets or sets the time of day.
     public var timeOfDayTicks: Int?
-    public var type: TaskTriggerType?
+    /// Gets or sets the type.
+    public var type: TaskTriggerInfoType?
 
     public init(
         dayOfWeek: DayOfWeek? = nil,
         intervalTicks: Int? = nil,
         maxRuntimeTicks: Int? = nil,
         timeOfDayTicks: Int? = nil,
-        type: TaskTriggerType? = nil
+        type: TaskTriggerInfoType? = nil
     ) {
         self.dayOfWeek = dayOfWeek
         self.intervalTicks = intervalTicks
@@ -40,7 +41,7 @@ public struct TaskTriggerInfo: Codable, Hashable {
         self.intervalTicks = try values.decodeIfPresent(Int.self, forKey: "IntervalTicks")
         self.maxRuntimeTicks = try values.decodeIfPresent(Int.self, forKey: "MaxRuntimeTicks")
         self.timeOfDayTicks = try values.decodeIfPresent(Int.self, forKey: "TimeOfDayTicks")
-        self.type = try values.decodeIfPresent(TaskTriggerType.self, forKey: "Type")
+        self.type = try values.decodeIfPresent(TaskTriggerInfoType.self, forKey: "Type")
     }
 
     public func encode(to encoder: Encoder) throws {

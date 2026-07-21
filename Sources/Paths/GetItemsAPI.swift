@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -279,7 +279,7 @@ public extension Paths {
 
         public var asQuery: [(String, String?)] {
             let encoder = URLQueryEncoder()
-            encoder.encode(userID, forKey: "userId")
+            encoder.encode(userID, forKey: "UserId")
             encoder.encode(maxOfficialRating, forKey: "maxOfficialRating")
             encoder.encode(hasThemeSong, forKey: "hasThemeSong")
             encoder.encode(hasThemeVideo, forKey: "hasThemeVideo")
@@ -315,7 +315,7 @@ public extension Paths {
             encoder.encode(limit, forKey: "limit")
             encoder.encode(isRecursive, forKey: "recursive")
             encoder.encode(searchTerm, forKey: "searchTerm")
-            encoder.encode(parentID, forKey: "parentId")
+            encoder.encode(parentID, forKey: "ParentId")
             encoder.encode(isFavorite, forKey: "isFavorite")
             encoder.encode(mediaTypes, forKey: "mediaTypes")
 //            encoder.encode(sortBy, forKey: "sortBy")

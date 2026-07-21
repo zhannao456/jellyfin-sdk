@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -18,7 +18,7 @@ public extension Paths {
     ) -> Request<JellyfinAPI.BaseItemDtoQueryResult> {
         if let parameters, parameters.isPlex {
             if parameters.getRecentlyAdded {
-                return Request(path: "/library/recentlyAdded", method: "GET", query: [], id: "GetItemsByUserID")
+                return Request(path: "/library/recentlyAdded", method: "GET", query: parameters.asQuery, id: "GetItemsByUserID")
             } else {
                 if let parentID = parameters.parentID {
                     if parentID == "favorites" {
@@ -352,11 +352,16 @@ public extension Paths {
                 encoder.encode(includeCollections, forKey: "includeCollections")
                 encoder.encode(includeAdvanced, forKey: "includeAdvanced")
                 encoder.encode(searchTerm, forKey: "query")
-                encoder.encode(sortOrder, forKey: "sortOrder")
                 encoder.encode(includeExternalMedia, forKey: "includeExternalMedia")
-                if let sortBy {
-                    let sortByString = sortBy.joined(separator: ",")
-                    queryItems.append(("sortBy", sortByString))
+                if let sortBy, !sortBy.isEmpty {
+                    let sortByString = sortBy.map { sortValue in
+                        if sortOrder?.first == .descending, !sortValue.hasSuffix(":desc") {
+                            return "\(sortValue):desc"
+                        }
+                        return sortValue
+                    }
+                    .joined(separator: ",")
+                    queryItems.append(("sort", sortByString))
                 }
 
                 encoder.encode(genres, forKey: "genre")
@@ -364,7 +369,8 @@ public extension Paths {
                 encoder.encode(years, forKey: "year")
                 encoder.encode(startIndex, forKey: "X-Plex-Container-Start")
                 encoder.encode(limit, forKey: "X-Plex-Container-Size")
-                return encoder.items
+                queryItems.append(contentsOf: encoder.items)
+                return queryItems
             }
 
             // Encode individual properties as usual
@@ -399,11 +405,13 @@ public extension Paths {
             encoder.encode(isKids, forKey: "isKids")
             encoder.encode(isSports, forKey: "isSports")
             encoder.encode(excludeItemIDs, forKey: "excludeItemIds")
-            encoder.encode(startIndex, forKey: "startIndex")
-            encoder.encode(limit, forKey: "limit")
-            encoder.encode(isRecursive, forKey: "recursive")
-            encoder.encode(searchTerm, forKey: "searchTerm")
-            encoder.encode(parentID, forKey: "parentId")
+            encoder.encode(startIndex, forKey: "StartIndex")
+            encoder.encode(limit, forKey: "Limit")
+            encoder.encode(isRecursive, forKey: "Recursive")
+//            encoder.encode(searchTerm, forKey: "searchTerm")
+            encoder.encode(searchTerm, forKey: "SearchTerm")
+
+            encoder.encode(parentID, forKey: "ParentId")
             encoder.encode(isFavorite, forKey: "isFavorite")
             encoder.encode(mediaTypes, forKey: "mediaTypes")
             encoder.encode(sortOrder, forKey: "sortOrder")

@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -43,8 +43,14 @@ public final class JellyfinClient {
         self.accessToken = accessToken
         self.embyAuth = embyAuth
         self.plexAuth = plexAuth
+        var baseURL = configuration.url
+        if embyAuth {
+            if !baseURL.absoluteString.hasSuffix("/emby") {
+                baseURL.appendPathComponent("/emby")
+            }
+        }
 
-        self._apiClient = APIClient(baseURL: configuration.url) { configuration in
+        self._apiClient = APIClient(baseURL: baseURL) { configuration in
             configuration.sessionConfiguration = sessionConfiguration
             configuration.delegate = self
             configuration.sessionDelegate = sessionDelegate
@@ -106,11 +112,11 @@ public final class JellyfinClient {
         }
     }
 
-    public func send<T>(
+    public func send<T: Decodable>(
         _ request: Request<T>,
         delegate: URLSessionDataDelegate? = nil,
         configure: ((inout URLRequest) throws -> Void)? = nil
-    ) async throws -> Response<T> where T: Decodable {
+    ) async throws -> Response<T> {
         do {
             return try await _apiClient.send(request, delegate: delegate, configure: configure)
         } catch {
@@ -246,30 +252,26 @@ extension JellyfinClient: APIClientDelegate {
     public func getClientHeaders() -> [String: String] {
         if embyAuth {
             if let accessToken, !accessToken.isEmpty {
-                let headers = ["X-Emby-Authorization": authHeaders(), "X-Emby-Token": accessToken ?? ""]
-                return headers
+                return ["X-Emby-Authorization": authHeaders(), "X-Emby-Token": accessToken ?? ""]
             } else {
-                let headers = ["X-Emby-Authorization": authHeaders()]
-                return headers
+                return ["X-Emby-Authorization": authHeaders()]
             }
         } else {
             if plexAuth {
                 return getPlexAuthHeaders()
             } else {
-                let headers = ["Authorization": authHeaders()]
-                return headers
+                return ["Authorization": authHeaders()]
             }
         }
     }
 
     public func getPlexAuthHeaders() -> [String: String] {
-        let fields = [
+        [
             "Accept": "application/json",
             "X-Plex-Token": accessToken ?? "",
             "X-Plex-Product": "BoxPlayer",
             "X-Plex-Client-Identifier": "38BE0A23-C85F-4950-ABFE-EF2EFF26D2E3",
         ]
-        return fields
     }
 
     public func client(_ client: APIClient, willSendRequest request: inout URLRequest) async throws {

@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -11,7 +11,7 @@ import Foundation
 public struct UserPolicy: Codable, Hashable {
     public var accessSchedules: [AccessSchedule]?
     public var allowedTags: [String]?
-    public var authenticationProviderID: String
+    public var authenticationProviderID: String?
     public var blockUnratedItems: [UnratedItem]?
     public var blockedChannels: [String]?
     public var blockedMediaFolders: [String]?
@@ -65,7 +65,7 @@ public struct UserPolicy: Codable, Hashable {
     public init(
         accessSchedules: [AccessSchedule]? = nil,
         allowedTags: [String]? = nil,
-        authenticationProviderID: String,
+        authenticationProviderID: String? = nil,
         blockUnratedItems: [UnratedItem]? = nil,
         blockedChannels: [String]? = nil,
         blockedMediaFolders: [String]? = nil,
@@ -156,7 +156,7 @@ public struct UserPolicy: Codable, Hashable {
         let values = try decoder.container(keyedBy: StringCodingKey.self)
         self.accessSchedules = try values.decodeIfPresent([AccessSchedule].self, forKey: "AccessSchedules")
         self.allowedTags = try values.decodeIfPresent([String].self, forKey: "AllowedTags")
-        self.authenticationProviderID = try values.decode(String.self, forKey: "AuthenticationProviderId")
+        self.authenticationProviderID = try values.decodeIfPresent(String.self, forKey: "AuthenticationProviderId")
         self.blockUnratedItems = try values.decodeIfPresent([UnratedItem].self, forKey: "BlockUnratedItems")
         self.blockedChannels = try values.decodeIfPresent([String].self, forKey: "BlockedChannels")
         self.blockedMediaFolders = try values.decodeIfPresent([String].self, forKey: "BlockedMediaFolders")
@@ -203,7 +203,7 @@ public struct UserPolicy: Codable, Hashable {
         var values = encoder.container(keyedBy: StringCodingKey.self)
         try values.encodeIfPresent(accessSchedules, forKey: "AccessSchedules")
         try values.encodeIfPresent(allowedTags, forKey: "AllowedTags")
-        try values.encode(authenticationProviderID, forKey: "AuthenticationProviderId")
+        try values.encodeIfPresent(authenticationProviderID, forKey: "AuthenticationProviderId")
         try values.encodeIfPresent(blockUnratedItems, forKey: "BlockUnratedItems")
         try values.encodeIfPresent(blockedChannels, forKey: "BlockedChannels")
         try values.encodeIfPresent(blockedMediaFolders, forKey: "BlockedMediaFolders")

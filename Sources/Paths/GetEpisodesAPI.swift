@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -70,14 +70,14 @@ public extension Paths {
 
         public var asQuery: [(String, String?)] {
             let encoder = URLQueryEncoder()
-            encoder.encode(userID, forKey: "userId")
+            encoder.encode(userID, forKey: "UserId")
             var queryItems: [(String, String?)] = []
             if let fields {
                 let fieldsString = fields.map(\.rawValue).joined(separator: ",")
                 queryItems.append(("fields", fieldsString))
             }
             encoder.encode(season, forKey: "season")
-            encoder.encode(seasonID, forKey: "seasonId")
+            encoder.encode(seasonID, forKey: "SeasonId")
             encoder.encode(isMissing, forKey: "isMissing")
             encoder.encode(adjacentTo, forKey: "adjacentTo")
             encoder.encode(startItemID, forKey: "startItemId")

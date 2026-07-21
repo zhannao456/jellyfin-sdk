@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -334,7 +334,7 @@ public struct BaseItemDto: Codable, Hashable, Identifiable, Sendable {
     public var title2: String?
     public var viewGroup: String?
 
-    // drive media library
+    /// drive media library
     public var seasons: [BaseItemDto]?
 
     /// Gets or sets the blurhashes for the image tags.
@@ -1198,7 +1198,7 @@ public struct BaseItemDto: Codable, Hashable, Identifiable, Sendable {
         }
     }
 
-    // Helper method to decode from multiple possible keys
+    /// Helper method to decode from multiple possible keys
     private func decodeFromMultipleKeys<T: Codable>(
         container: KeyedDecodingContainer<StringCodingKey>,
         keys: [String]
@@ -1407,7 +1407,7 @@ public struct BaseItemDto: Codable, Hashable, Identifiable, Sendable {
         try values.encodeIfPresent(trickplay, forKey: "Trickplay")
     }
 
-    // Helper method to encode to multiple keys
+    /// Helper method to encode to multiple keys
     private func encodeToMultipleKeys(
         value: (some Encodable)?,
         container: inout KeyedEncodingContainer<StringCodingKey>,

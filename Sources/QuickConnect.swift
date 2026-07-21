@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -162,8 +162,8 @@ public final class QuickConnect: ObservableObject {
         return (secret, code)
     }
 
-    // Note: `Task.sleep` doesn't guarantee actual time == given time, but
-    //       variance is fairly tight and exact time doesn't matter.
+    /// Note: `Task.sleep` doesn't guarantee actual time == given time, but
+    ///       variance is fairly tight and exact time doesn't matter.
     private func poll(secret: String) async throws -> String {
 
         for _ in 0 ..< maxPolls {

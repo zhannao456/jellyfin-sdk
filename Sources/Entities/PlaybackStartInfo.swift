@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -36,6 +36,10 @@ public struct PlaybackStartInfo: Codable, Hashable {
     public var playSessionID: String?
     public var playbackStartTimeTicks: Int?
     public var playlistItemID: String?
+    /// Gets or sets the playlist index.
+    public var playlistIndex: Int?
+    /// Gets or sets the playlist length.
+    public var playlistLength: Int?
     /// Gets or sets the position ticks.
     public var positionTicks: Int?
     /// Gets or sets the repeat mode.
@@ -64,6 +68,8 @@ public struct PlaybackStartInfo: Codable, Hashable {
         playSessionID: String? = nil,
         playbackStartTimeTicks: Int? = nil,
         playlistItemID: String? = nil,
+        playlistIndex: Int? = nil,
+        playlistLength: Int? = nil,
         positionTicks: Int? = nil,
         repeatMode: RepeatMode? = nil,
         sessionID: String? = nil,
@@ -86,6 +92,8 @@ public struct PlaybackStartInfo: Codable, Hashable {
         self.playSessionID = playSessionID
         self.playbackStartTimeTicks = playbackStartTimeTicks
         self.playlistItemID = playlistItemID
+        self.playlistIndex = playlistIndex
+        self.playlistLength = playlistLength
         self.positionTicks = positionTicks
         self.repeatMode = repeatMode
         self.sessionID = sessionID
@@ -111,6 +119,8 @@ public struct PlaybackStartInfo: Codable, Hashable {
         self.playSessionID = try values.decodeIfPresent(String.self, forKey: "PlaySessionId")
         self.playbackStartTimeTicks = try values.decodeIfPresent(Int.self, forKey: "PlaybackStartTimeTicks")
         self.playlistItemID = try values.decodeIfPresent(String.self, forKey: "PlaylistItemId")
+        self.playlistIndex = try values.decodeIfPresent(Int.self, forKey: "PlaylistIndex")
+        self.playlistLength = try values.decodeIfPresent(Int.self, forKey: "PlaylistLength")
         self.positionTicks = try values.decodeIfPresent(Int.self, forKey: "PositionTicks")
         self.repeatMode = try values.decodeIfPresent(RepeatMode.self, forKey: "RepeatMode")
         self.sessionID = try values.decodeIfPresent(String.self, forKey: "SessionId")
@@ -137,6 +147,8 @@ public struct PlaybackStartInfo: Codable, Hashable {
         try values.encodeIfPresent(playSessionID, forKey: "PlaySessionId")
         try values.encodeIfPresent(playbackStartTimeTicks, forKey: "PlaybackStartTimeTicks")
         try values.encodeIfPresent(playlistItemID, forKey: "PlaylistItemId")
+        try values.encodeIfPresent(playlistIndex, forKey: "PlaylistIndex")
+        try values.encodeIfPresent(playlistLength, forKey: "PlaylistLength")
         try values.encodeIfPresent(positionTicks, forKey: "PositionTicks")
         try values.encodeIfPresent(repeatMode, forKey: "RepeatMode")
         try values.encodeIfPresent(sessionID, forKey: "SessionId")

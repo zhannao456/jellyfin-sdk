@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -24,7 +24,7 @@ public struct UserItemDataDto: Codable, Hashable {
     public var playCount: Int?
     /// Gets or sets the playback position ticks.
     public var playbackPositionTicks: Int?
-    /// Gets or sets a value indicating whether this MediaBrowser.Model.Dto.UserItemDataDto is played.
+    // Gets or sets a value indicating whether this MediaBrowser.Model.Dto.UserItemDataDto is played.
 
     public var isPlayed: Bool?
     /// Gets or sets the played percentage.

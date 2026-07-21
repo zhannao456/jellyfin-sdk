@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -82,7 +82,7 @@ public extension Paths {
                 return encoder.items
             }
             encoder.encode(limit, forKey: "limit")
-            encoder.encode(searchTerm, forKey: "searchTerm")
+            encoder.encode(searchTerm, forKey: "SearchTerm")
             var queryItems: [(String, String?)] = []
             if let fields {
                 let fieldsString = fields.map(\.rawValue).joined(separator: ",")
@@ -96,7 +96,7 @@ public extension Paths {
             encoder.encode(excludePersonTypes, forKey: "excludePersonTypes")
             encoder.encode(personTypes, forKey: "personTypes")
             encoder.encode(appearsInItemID, forKey: "appearsInItemId")
-            encoder.encode(userID, forKey: "userId")
+            encoder.encode(userID, forKey: "UserId")
             encoder.encode(enableImages, forKey: "enableImages")
             queryItems.append(contentsOf: encoder.items)
 

@@ -3,7 +3,7 @@
 // License, v2.0. If a copy of the MPL was not distributed with this
 // file, you can obtain one at https://mozilla.org/MPL/2.0/.
 //
-// Copyright (c) 2025 Jellyfin & Jellyfin Contributors
+// Copyright (c) 2026 Jellyfin & Jellyfin Contributors
 //
 
 import Foundation
@@ -47,6 +47,9 @@ public struct PlaybackProgressInfo: Codable, Hashable {
     public var subtitleStreamIndex: Int?
     /// Gets or sets the volume level.
     public var volumeLevel: Int?
+    public var playlistIndex: Int?
+    public var runTimeTicks: Int?
+    public var playlistLength: Int?
 
     public init(
         playBackRate: Int? = nil,
@@ -70,7 +73,10 @@ public struct PlaybackProgressInfo: Codable, Hashable {
         repeatMode: RepeatMode? = nil,
         sessionID: String? = nil,
         subtitleStreamIndex: Int? = nil,
-        volumeLevel: Int? = nil
+        volumeLevel: Int? = nil,
+        playlistIndex: Int? = nil,
+        runTimeTicks: Int? = nil,
+        playlistLength: Int? = nil
     ) {
         self.playBackRate = playBackRate
         self.aspectRatio = aspectRatio
@@ -94,6 +100,9 @@ public struct PlaybackProgressInfo: Codable, Hashable {
         self.sessionID = sessionID
         self.subtitleStreamIndex = subtitleStreamIndex
         self.volumeLevel = volumeLevel
+        self.playlistIndex = playlistIndex
+        self.runTimeTicks = runTimeTicks
+        self.playlistLength = playlistLength
     }
 
     public init(from decoder: Decoder) throws {
@@ -120,6 +129,9 @@ public struct PlaybackProgressInfo: Codable, Hashable {
         self.sessionID = try values.decodeIfPresent(String.self, forKey: "SessionId")
         self.subtitleStreamIndex = try values.decodeIfPresent(Int.self, forKey: "SubtitleStreamIndex")
         self.volumeLevel = try values.decodeIfPresent(Int.self, forKey: "VolumeLevel")
+        self.playlistIndex = try values.decodeIfPresent(Int.self, forKey: "PlaylistIndex")
+        self.runTimeTicks = try values.decodeIfPresent(Int.self, forKey: "RunTimeTicks")
+        self.playlistLength = try values.decodeIfPresent(Int.self, forKey: "PlaylistLength")
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -146,5 +158,8 @@ public struct PlaybackProgressInfo: Codable, Hashable {
         try values.encodeIfPresent(sessionID, forKey: "SessionId")
         try values.encodeIfPresent(subtitleStreamIndex, forKey: "SubtitleStreamIndex")
         try values.encodeIfPresent(volumeLevel, forKey: "VolumeLevel")
+        try values.encodeIfPresent(playlistIndex, forKey: "PlaylistIndex")
+        try values.encodeIfPresent(runTimeTicks, forKey: "RunTimeTicks")
+        try values.encodeIfPresent(playlistLength, forKey: "PlaylistLength")
     }
 }
